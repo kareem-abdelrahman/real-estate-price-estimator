@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="قدّر سعر عرض عقارك في مصر من مواصفاته باستخدام نموذج تعلّم آلي مدرّب على إعلانات بيع سكني.">
+  <title>تقدير — أسعار العقارات في مصر</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#estimator">انتقل لأداة التقدير</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="تقدير، الرئيسية"><span class="brand-mark" aria-hidden="true"></span>تقدير<span class="brand-period" aria-hidden="true">.</span></a>
+      <nav aria-label="التنقل الرئيسي">
+        <a href="#estimator">تقدير العقار</a>
+        <a href="#method">عن النموذج</a>
+      </nav>
+      <a class="header-action" href="#estimator">جرّب التقدير</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-image" src="/assets/hero.webp" alt="" fetchpriority="high">
+      <div class="shell hero-content">
+        <p class="eyebrow"><span aria-hidden="true"></span> تقدير أسعار العقارات في مصر</p>
+        <h1 id="hero-title">عقارك يستاهل كام؟</h1>
+        <p class="hero-description">ادخل مواصفات وحدتك واعرف سعر العرض المقدّر بالجنيه المصري، بناءً على نموذج اتدرّب على إعلانات البيع السكني في مصر.</p>
+      </div>
+    </section>
+
+    <div class="shell estimation-shell">
+      <section class="estimator" id="estimator" aria-labelledby="estimator-title">
+        <div class="form-panel">
+          <div class="panel-heading">
+            <h2 id="estimator-title">مواصفات العقار</h2>
+            <button type="button" class="example-button" id="example" disabled>جرّب مثال جاهز</button>
+          </div>
+          <form id="price-form" novalidate aria-describedby="form-status">
+            <div class="fields">
+              <label>نوع العقار <select name="property_type" required><option value="">اختار النوع</option></select></label>
+              <label>المدينة أو المحافظة <select name="city" required><option value="">اختار المدينة</option></select></label>
+              <label>المنطقة <select name="town" required disabled><option value="">اختار المدينة الأول</option></select></label>
+              <label>المساحة بالمتر المربع <input name="area_value" inputmode="decimal" placeholder="مثال: ١٦٥" required maxlength="12"></label>
+              <label>عدد الغرف <select name="bedrooms"><option value="">غير محدد</option></select></label>
+              <label>عدد الحمامات <select name="bathrooms"><option value="">غير محدد</option></select></label>
+            </div>
+            <details id="advanced">
+              <summary>تفاصيل إضافية عن الوحدة <span>اختياري</span></summary>
+              <div class="fields advanced-fields">
+                <label>الحي <select name="district" disabled><option value="">اختار المنطقة الأول</option></select></label>
+                <label>التقسيم الفرعي <select name="subdistrict" disabled><option value="">اختار الحي الأول</option></select></label>
+                <label>حالة الوحدة <select name="completion_status"><option value="">غير محدد</option></select></label>
+                <label>طريقة الدفع <select name="payment_method"><option value="">غير محدد</option></select></label>
+              </div>
+            </details>
+            <p id="form-status" class="form-status" role="status">بنحمّل خيارات العقار…</p>
+            <button class="primary" id="submit-price" type="submit" disabled>احسب السعر المقدّر</button>
+          </form>
+        </div>
+
+        <aside class="result-panel" aria-labelledby="result-title">
+          <div class="result-heading">
+            <span class="result-mark" aria-hidden="true"></span>
+            <h2 id="result-title">سعر العرض المقدّر</h2>
+          </div>
+          <div id="result-live" role="status" aria-atomic="true">
+            <p class="amount"><bdi id="price">—</bdi> <span>جنيه مصري</span></p>
+            <p class="result-description" id="result-description">املأ المواصفات واحسب السعر.</p>
+          </div>
+          <dl class="result-meta">
+            <div><dt>سعر المتر المقدّر</dt><dd id="meter-price">—</dd></div>
+            <div><dt>تاريخ بيانات الإعلانات</dt><dd>مارس ٢٠٢٦</dd></div>
+          </dl>
+          <p class="result-note">تقدير تجريبي لسعر العرض في الإعلان، وسعر البيع الفعلي ممكن يختلف.</p>
+        </aside>
+      </section>
+    </div>
+
+    <section class="method" id="method" aria-labelledby="method-title">
+      <div class="shell">
+        <div class="method-heading">
+          <div><p class="eyebrow"><span aria-hidden="true"></span> عن النموذج</p><h2 id="method-title">رحلة البيانات ورا كل تقدير</h2></div>
+          <p>من إعلانات البيع السكني في مصر إلى تقدير تقدر تجربه بنفسك.</p>
+        </div>
+        <div class="method-grid">
+          <article><strong>١٩٬١٧٩</strong><h3>إعلان بعد التنظيف</h3><p>اخترنا إعلانات البيع السكني، وراجعنا المساحات والبيانات الناقصة والإعلانات المتكررة.</p></article>
+          <article><strong>٦</strong><h3>تجارب للمقارنة</h3><p>اختبرنا النماذج على نفس تقسيمات التحقق. أشجار التعزيز التدريجي حققت أقل متوسط خطأ بالجنيه.</p></article>
+          <article><strong>٤٫٣٠ <small>مليون جنيه</small></strong><h3>متوسط الخطأ المطلق</h3><p>على ٣٬٨٠٧ إعلان اختبار، مقابل ٩٫٨١ مليون جنيه لخط الأساس اللي بيستخدم وسيط أسعار التدريب.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>تقدير<span class="brand-period" aria-hidden="true">.</span></a><p>مشروع برتفوليو في تعلّم الآلة</p></div>
+  </footer>
+</body>
+</html>

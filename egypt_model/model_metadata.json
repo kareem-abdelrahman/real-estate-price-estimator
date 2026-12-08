@@ -1,0 +1,466 @@
+{
+  "target": "price_egp",
+  "unit": "EGP",
+  "target_meaning": "advertised residential sale price",
+  "winner": "Histogram Gradient Boosting",
+  "seed": 42,
+  "sklearn_version": "1.9.1",
+  "source_sha256": "001f07622f7da128384db9c58daa37cef8425410bf05a450997e533e2fcab2a7",
+  "input_order": [
+    "area_value",
+    "bedrooms",
+    "bathrooms",
+    "property_type",
+    "city",
+    "town",
+    "district",
+    "subdistrict",
+    "completion_status",
+    "payment_method"
+  ],
+  "numeric_features": [
+    "area_value",
+    "bedrooms",
+    "bathrooms"
+  ],
+  "categorical_features": [
+    "property_type",
+    "city",
+    "town",
+    "district",
+    "subdistrict",
+    "completion_status",
+    "payment_method"
+  ],
+  "supported_types": [
+    "Apartment",
+    "Villa",
+    "Chalet",
+    "Townhouse",
+    "Twin House",
+    "Penthouse",
+    "Duplex",
+    "iVilla",
+    "Hotel Apartment"
+  ],
+  "supported_area_sqm": [
+    10,
+    3000
+  ],
+  "audit": {
+    "source_rows": 39713,
+    "source_columns": 53,
+    "exact_source_duplicates": 0,
+    "source_categories": {
+      "rent": 19910,
+      "buy": 19803
+    },
+    "sale_rows": 19802,
+    "snapshot_start": "2026-03-04T14:20:33.281007",
+    "snapshot_end": "2026-03-04T16:22:41.610135",
+    "unsupported_type_rows": 105,
+    "invalid_price_rows": 0,
+    "outside_area_scope_rows": 35,
+    "duplicate_id_rows": 0,
+    "duplicate_fingerprint_rows": 483,
+    "eligible_rows": 19179
+  },
+  "development_rows": 15372,
+  "holdout_rows": 3807,
+  "development_groups": 10396,
+  "holdout_groups": 2599,
+  "final_train_trimmed_rows": 0,
+  "development_missing": {
+    "area_value": 0,
+    "bedrooms": 0,
+    "bathrooms": 0,
+    "property_type": 0,
+    "city": 0,
+    "town": 0,
+    "district": 156,
+    "subdistrict": 2982,
+    "completion_status": 6,
+    "payment_method": 0
+  },
+  "clean_missing": {
+    "area_value": 0,
+    "bedrooms": 0,
+    "bathrooms": 0,
+    "property_type": 0,
+    "city": 0,
+    "town": 0,
+    "district": 203,
+    "subdistrict": 3812,
+    "completion_status": 9,
+    "payment_method": 0
+  },
+  "cv": {
+    "Histogram Gradient Boosting": {
+      "mae_egp": 4734202.574521216,
+      "mae_sd_egp": 220747.8986902127,
+      "rmse_egp": 18934109.539846163,
+      "median_ae_egp": 1810279.5200157578,
+      "mape_pct": 32.53619128625331,
+      "r2": 0.48444218856656146
+    },
+    "Extra Trees": {
+      "mae_egp": 4804792.2951498665,
+      "mae_sd_egp": 239304.7640914636,
+      "rmse_egp": 19328696.347654335,
+      "median_ae_egp": 1844989.8172148634,
+      "mape_pct": 33.887222092035366,
+      "r2": 0.4603853322759989
+    },
+    "Boosting (trim top 1%)": {
+      "mae_egp": 4827699.652216396,
+      "mae_sd_egp": 197096.32996541512,
+      "rmse_egp": 20258401.96052326,
+      "median_ae_egp": 1803720.469773106,
+      "mape_pct": 32.081298735107566,
+      "r2": 0.41096580847605263
+    },
+    "Polynomial Ridge": {
+      "mae_egp": 5506561.707725193,
+      "mae_sd_egp": 101701.26794726691,
+      "rmse_egp": 20115733.925018333,
+      "median_ae_egp": 2121208.678085209,
+      "mape_pct": 40.603515026689195,
+      "r2": 0.4163826129571753
+    },
+    "Ridge": {
+      "mae_egp": 7773166.455947329,
+      "mae_sd_egp": 1627428.5144003518,
+      "rmse_egp": 76904706.47355422,
+      "median_ae_egp": 2261156.7148811393,
+      "mape_pct": 45.45352622392823,
+      "r2": -10.582367699047632
+    },
+    "Median baseline": {
+      "mae_egp": 10237585.855841791,
+      "mae_sd_egp": 199486.84690035522,
+      "rmse_egp": 27073768.608614873,
+      "median_ae_egp": 4910531.666666667,
+      "mape_pct": 98.36026539924279,
+      "r2": -0.05765434150116603
+    }
+  },
+  "fold_scores": [
+    {
+      "model": "Median baseline",
+      "fold": 1,
+      "trimmed_rows": 0,
+      "mae_egp": 10328058.963895394,
+      "rmse_egp": 26562247.099296793,
+      "median_ae_egp": 4862000.0,
+      "mape_pct": 93.13670344408136,
+      "r2": -0.0681843318860309
+    },
+    {
+      "model": "Median baseline",
+      "fold": 2,
+      "trimmed_rows": 0,
+      "mae_egp": 10375804.922131147,
+      "rmse_egp": 30159008.617601454,
+      "median_ae_egp": 4869595.0,
+      "mape_pct": 93.20010889050835,
+      "r2": -0.0500526509249708
+    },
+    {
+      "model": "Median baseline",
+      "fold": 3,
+      "trimmed_rows": 0,
+      "mae_egp": 10008893.68149883,
+      "rmse_egp": 24500050.108946376,
+      "median_ae_egp": 5000000.0,
+      "mape_pct": 108.74398386313868,
+      "r2": -0.0547260416924964
+    },
+    {
+      "model": "Ridge",
+      "fold": 1,
+      "trimmed_rows": 0,
+      "mae_egp": 9586623.01402122,
+      "rmse_egp": 98172316.46990848,
+      "median_ae_egp": 2253262.6203034422,
+      "mape_pct": 45.2973653314645,
+      "r2": -13.591322483654308
+    },
+    {
+      "model": "Ridge",
+      "fold": 2,
+      "trimmed_rows": 0,
+      "mae_egp": 6439759.077976026,
+      "rmse_egp": 27845135.40231897,
+      "median_ae_egp": 2363811.1657441724,
+      "mape_pct": 43.32944853956223,
+      "r2": 0.10489162398558782
+    },
+    {
+      "model": "Ridge",
+      "fold": 3,
+      "trimmed_rows": 0,
+      "mae_egp": 7293117.275844745,
+      "rmse_egp": 104696667.54843523,
+      "median_ae_egp": 2166396.3585958034,
+      "mape_pct": 47.73376480075796,
+      "r2": -18.260672237474175
+    },
+    {
+      "model": "Polynomial Ridge",
+      "fold": 1,
+      "trimmed_rows": 0,
+      "mae_egp": 5532948.882468695,
+      "rmse_egp": 20550093.56564154,
+      "median_ae_egp": 2116880.138663698,
+      "mape_pct": 38.89605781642306,
+      "r2": 0.36064187928622027
+    },
+    {
+      "model": "Polynomial Ridge",
+      "fold": 2,
+      "trimmed_rows": 0,
+      "mae_egp": 5592468.754351786,
+      "rmse_egp": 22355936.92518815,
+      "median_ae_egp": 2207307.887035192,
+      "mape_pct": 39.07760250059998,
+      "r2": 0.4230174161895751
+    },
+    {
+      "model": "Polynomial Ridge",
+      "fold": 3,
+      "trimmed_rows": 0,
+      "mae_egp": 5394267.486355098,
+      "rmse_egp": 17441171.284225307,
+      "median_ae_egp": 2039438.0085567366,
+      "mape_pct": 43.83688476304454,
+      "r2": 0.46548854339573065
+    },
+    {
+      "model": "Extra Trees",
+      "fold": 1,
+      "trimmed_rows": 0,
+      "mae_egp": 4904391.311659366,
+      "rmse_egp": 20387312.723031167,
+      "median_ae_egp": 1967702.9413491823,
+      "mape_pct": 33.337875886492625,
+      "r2": 0.3707306951111533
+    },
+    {
+      "model": "Extra Trees",
+      "fold": 2,
+      "trimmed_rows": 0,
+      "mae_egp": 4978211.955090024,
+      "rmse_egp": 21425927.716820747,
+      "median_ae_egp": 1837447.9841573676,
+      "mape_pct": 32.76151117625063,
+      "r2": 0.47002397461442824
+    },
+    {
+      "model": "Extra Trees",
+      "fold": 3,
+      "trimmed_rows": 0,
+      "mae_egp": 4531773.618700209,
+      "rmse_egp": 16172848.60311109,
+      "median_ae_egp": 1729818.5261380398,
+      "mape_pct": 35.56227921336286,
+      "r2": 0.5404013271024151
+    },
+    {
+      "model": "Histogram Gradient Boosting",
+      "fold": 1,
+      "trimmed_rows": 0,
+      "mae_egp": 4899488.4790326245,
+      "rmse_egp": 19317117.493904945,
+      "median_ae_egp": 1852482.4900447018,
+      "mape_pct": 32.07565013632518,
+      "r2": 0.4350614365862949
+    },
+    {
+      "model": "Histogram Gradient Boosting",
+      "fold": 2,
+      "trimmed_rows": 0,
+      "mae_egp": 4819607.419345772,
+      "rmse_egp": 21648794.34780911,
+      "median_ae_egp": 1803840.140470809,
+      "mape_pct": 31.430941645959447,
+      "r2": 0.45894130249503506
+    },
+    {
+      "model": "Histogram Gradient Boosting",
+      "fold": 3,
+      "trimmed_rows": 0,
+      "mae_egp": 4483511.8251852505,
+      "rmse_egp": 15836416.777824432,
+      "median_ae_egp": 1774515.9295317624,
+      "mape_pct": 34.101982076475316,
+      "r2": 0.5593238266183543
+    },
+    {
+      "model": "Boosting (trim top 1%)",
+      "fold": 1,
+      "trimmed_rows": 102,
+      "mae_egp": 4821452.041625794,
+      "rmse_egp": 20133256.61048049,
+      "median_ae_egp": 1852113.5091524709,
+      "mape_pct": 31.296053761928743,
+      "r2": 0.3863162319397433
+    },
+    {
+      "model": "Boosting (trim top 1%)",
+      "fold": 2,
+      "trimmed_rows": 103,
+      "mae_egp": 5027845.509087826,
+      "rmse_egp": 23579545.45997944,
+      "median_ae_egp": 1819451.2010518685,
+      "mape_pct": 31.254230100117542,
+      "r2": 0.358128916630276
+    },
+    {
+      "model": "Boosting (trim top 1%)",
+      "fold": 3,
+      "trimmed_rows": 103,
+      "mae_egp": 4633801.405935568,
+      "rmse_egp": 17062403.811109845,
+      "median_ae_egp": 1739596.6991149783,
+      "mape_pct": 33.693612343276406,
+      "r2": 0.48845227685813863
+    }
+  ],
+  "holdout_metrics": {
+    "mae_egp": 4296272.276807676,
+    "rmse_egp": 16902920.153262377,
+    "median_ae_egp": 1771935.5475198235,
+    "mape_pct": 30.78926332610289,
+    "r2": 0.6228071034710624
+  },
+  "holdout_baseline_metrics": {
+    "mae_egp": 9809919.193590755,
+    "rmse_egp": 28101645.15530993,
+    "median_ae_egp": 4838000.0,
+    "mape_pct": 101.87069531379124,
+    "r2": -0.0425659013068711
+  },
+  "development_price_band_edges_egp": [
+    9300000.0,
+    30500000.0,
+    105000000.0
+  ],
+  "holdout_segments": {
+    "property_type": {
+      "Apartment": {
+        "rows": 1987,
+        "mae_egp": 2007498.0,
+        "mean_signed_error_egp": -397048.0
+      },
+      "Villa": {
+        "rows": 686,
+        "mae_egp": 11899745.0,
+        "mean_signed_error_egp": -3127632.0
+      },
+      "Chalet": {
+        "rows": 372,
+        "mae_egp": 2094921.0,
+        "mean_signed_error_egp": -146206.0
+      },
+      "Townhouse": {
+        "rows": 286,
+        "mae_egp": 3951351.0,
+        "mean_signed_error_egp": -272996.0
+      },
+      "Twin House": {
+        "rows": 163,
+        "mae_egp": 6570822.0,
+        "mean_signed_error_egp": -2265791.0
+      },
+      "Penthouse": {
+        "rows": 133,
+        "mae_egp": 2855801.0,
+        "mean_signed_error_egp": -170086.0
+      },
+      "Duplex": {
+        "rows": 119,
+        "mae_egp": 4488629.0,
+        "mean_signed_error_egp": -1925684.0
+      },
+      "iVilla": {
+        "rows": 33,
+        "mae_egp": 2297856.0,
+        "mean_signed_error_egp": -1012291.0
+      },
+      "Hotel Apartment": {
+        "rows": 28,
+        "mae_egp": 8340922.0,
+        "mean_signed_error_egp": -5750519.0
+      }
+    },
+    "city": {
+      "Cairo": {
+        "rows": 1834,
+        "mae_egp": 5111175.0,
+        "mean_signed_error_egp": -1422786.0
+      },
+      "Giza": {
+        "rows": 1159,
+        "mae_egp": 3797550.0,
+        "mean_signed_error_egp": -758672.0
+      },
+      "North Coast": {
+        "rows": 366,
+        "mae_egp": 4275135.0,
+        "mean_signed_error_egp": -420175.0
+      },
+      "Red Sea": {
+        "rows": 268,
+        "mae_egp": 2539908.0,
+        "mean_signed_error_egp": -639564.0
+      },
+      "Suez": {
+        "rows": 110,
+        "mae_egp": 1986712.0,
+        "mean_signed_error_egp": -340549.0
+      },
+      "Alexandria": {
+        "rows": 52,
+        "mae_egp": 1805305.0,
+        "mean_signed_error_egp": -268609.0
+      },
+      "Qalyubia": {
+        "rows": 11,
+        "mae_egp": 1685168.0,
+        "mean_signed_error_egp": -1489536.0
+      },
+      "South Sainai": {
+        "rows": 6,
+        "mae_egp": 687973.0,
+        "mean_signed_error_egp": -160745.0
+      },
+      "Matrouh": {
+        "rows": 1,
+        "mae_egp": 178967.0,
+        "mean_signed_error_egp": 178967.0
+      }
+    },
+    "price_band": {
+      "Through P50": {
+        "rows": 1930,
+        "mae_egp": 1535542.0,
+        "mean_signed_error_egp": 702961.0
+      },
+      "P50\u2013P90": {
+        "rows": 1521,
+        "mae_egp": 3919781.0,
+        "mean_signed_error_egp": -534515.0
+      },
+      "P90\u2013P99": {
+        "rows": 321,
+        "mae_egp": 13995745.0,
+        "mean_signed_error_egp": -5556813.0
+      },
+      "Above P99": {
+        "rows": 35,
+        "mae_egp": 83934041.0,
+        "mean_signed_error_egp": -75498762.0
+      }
+    }
+  }
+}

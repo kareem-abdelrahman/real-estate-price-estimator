@@ -1,0 +1,8 @@
+*.csv
+/Polynomial_MODEL#1.ipynb
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.env
+.env.*
+.DS_Store
